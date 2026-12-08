@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aigamehtml.github.io/ASMR/sitemap.xml

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASMR资源分享</title>
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --panel: #16161a;
+      --line: #2a2a30;
+      --text: #e6e6e8;
+      --muted: #8a8a92;
+      --accent: #e8b4b8;
+      --accent-2: #b8c4e8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--line); }
+    .head { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+    .brand .sub { color: var(--muted); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .exit { background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 12px; font-size: 13px; cursor: pointer; border-radius: 4px; }
+    .exit:hover { color: var(--text); border-color: var(--text); }
+    main { padding: 28px 0 40px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; color: var(--muted); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 18px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .title { font-weight: 600; font-size: 15px; margin: 0; }
+    .date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .desc { color: #cfcfd4; font-size: 13px; white-space: pre-wrap; margin: 0; flex: 1; }
+    .actions { display: flex; justify-content: flex-end; }
+    .copy {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .copy:hover { color: var(--accent); border-color: var(--accent); }
+    .copy.done { color: var(--accent-2); border-color: var(--accent-2); }
+    .pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; color: var(--muted); font-size: 13px; }
+    .pager button { background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+    .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div class="brand">
+        <h1>ASMR资源分享</h1>
+        <span class="sub">private share</span>
+      </div>
+      <button class="exit">退出</button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <div class="toolbar">
+        <span>共 1 条 · 第 1 / 1 页</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="title">ASMR主播哄睡...62G</h2>
+            <span class="date">2026/08/12</span>
+          </div>
+          <p class="desc">我用夸克网盘给你分享了「ASMR主播哄睡...62G]」，点击链接或复制整段内容，打开「夸克APP」即可获取。
+亝三咧一低并词气符看无忛
+/~ec9c3cqF5K~:/
+链接：https://pan.quark.cn/s/325afaef6a6a</p>
+          <div class="actions"><button class="copy">复制</button></div>
+        </article>
+      </div>
+      <div class="pager">
+        <button disabled>上一页</button>
+        <span>第 1 / 1 页</span>
+        <button disabled>下一页</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('.card');
+        const text = card.querySelector('.desc').innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('done'); }, 1500);
+        } catch (e) {
+          alert('复制失败，请手动复制');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
